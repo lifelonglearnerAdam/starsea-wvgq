@@ -1,0 +1,13 @@
+.sea-reader { min-height:100vh; padding:12vh max(24px,calc(50% - 330px)); font-family:var(--font-display); line-height:2; color:#dce7ff; background:radial-gradient(ellipse at 100% 5%,#19335b 0,transparent 34%),radial-gradient(ellipse at 0 60%,#152545 0,transparent 50%),#050915; }
+.sea-reader header,.sea-reader section { padding:48px 0; border-bottom:1px solid #b8d7ff30; }
+.sea-reader section { scroll-margin-top:32px; }
+.sea-reader h1 { font-size:clamp(34px,6vw,62px); font-weight:400; line-height:1.5; }
+.sea-reader h2,.sea-reader span { color:#97b4dc; letter-spacing:.16em; font:14px var(--font-body); margin-bottom:28px; }
+.sea-reader p { font-size:clamp(17px,2vw,22px); margin:.6em 0; }
+.sea-reader strong { color:#ffe2bd; font-size:1.3em; font-weight:500; }
+.sea-reader nav { display:flex; flex-wrap:wrap; gap:14px 24px; margin-bottom:26px; }
+.sea-reader a { color:#b4cff5; text-underline-offset:.4em; }
+.sea-reader .signature { text-align:right; }
+.sea-reader footer { display:flex; flex-wrap:wrap; justify-content:space-between; padding-top:34px; }
+.sea-reader button,.read-instead { color:#d7e7ff; background:#0b1937c9; border:1px solid #9ec9ff66; border-radius:20px; padding:10px 18px; font:14px var(--font-body); cursor:pointer; }
+.read-instead { position:fixed; z-index:15; right:16px; top:max(16px,env(safe-area-inset-top)); }
