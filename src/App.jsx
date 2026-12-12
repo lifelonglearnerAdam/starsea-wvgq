@@ -318,7 +318,7 @@ export default function App() {
   useEffect(() => {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
-      scrollRef.current = max > 0 ? scrollY / max : 0;
+      scrollRef.current = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
 
       const p = scrollRef.current;
       const idx = Math.min(
@@ -333,8 +333,12 @@ export default function App() {
     };
 
     addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
     onScroll();
-    return () => removeEventListener('scroll', onScroll);
+    return () => {
+      removeEventListener('scroll', onScroll);
+      removeEventListener('resize', onScroll);
+    };
   }, [letterOpen]);
 
   useEffect(() => {
@@ -430,6 +434,11 @@ function Overture({ onEnter }) {
     <div
       className={`overture ${gone ? 'gone' : ''} ${ready ? 'ready' : ''}`}
       onClick={enter}
+      role="button" tabIndex={ready && !gone ? 0 : -1}
+      aria-hidden={gone} aria-disabled={!ready}
+      onKeyDown={e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); }
+      }}
     >
       <div className="overture-inner">
         <p className="overture-title">在蓝色星海里，认真遇见你</p>
